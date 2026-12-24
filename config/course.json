@@ -1,0 +1,40 @@
+{
+  "name": "ARTIFICIAL INTELLIGENCE APPLICATIONS",
+  "notes_dir": "data/notes/artificial_intelligence_applications",
+  "output_dir": "output/artificial_intelligence_applications",
+  "model": "qwen2.5:1.5b",
+  "max_sections_per_document": 4,
+  "selected_pages": {
+    "Boosting Productivity and Business Growth The Role of AI Skills.pdf": [
+      5,
+      13,
+      22,
+      30
+    ],
+    "The-Use-of-AI-in-Physical-Security.pdf": [
+      4,
+      8,
+      12,
+      16
+    ]
+  },
+  "generation": {
+    "types": "mixed",
+    "difficulty": "balanced",
+    "questions_per_section": 3,
+    "mcq_options": 4
+  },
+  "export": {
+    "formats": [
+      "docx",
+      "pdf",
+      "quiz_json"
+    ],
+    "title": "Artificial Intelligence Applications",
+    "subtitle": "Practice questions",
+    "include": [
+      "accepted",
+      "needs_review"
+    ]
+  }
+}

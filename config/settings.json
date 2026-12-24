@@ -1,0 +1,38 @@
+{
+  "provider": "ollama",
+  "ollama": {
+    "host": "http://localhost:11434",
+    "model": "qwen2.5:1.5b",
+    "temperature": 0.3,
+    "timeout": 180
+  },
+  "openai_compatible": {
+    "base_url": "https://api.openai.com/v1",
+    "model": "",
+    "api_key_env": "OPENAI_API_KEY",
+    "temperature": 0.3,
+    "timeout": 180,
+    "json_mode": true
+  },
+  "offline": {
+    "seed": 0
+  },
+  "generation": {
+    "types": "mixed",
+    "difficulty": "balanced",
+    "total_questions": null,
+    "questions_per_section": 3,
+    "mcq_options": 4,
+    "max_section_chars": 3000,
+    "max_notes_files": 3
+  },
+  "export": {
+    "formats": ["docx", "pdf", "quiz_json"],
+    "versions": ["student", "teacher"],
+    "include": ["accepted", "needs_review"],
+    "title": "",
+    "subtitle": "",
+    "shuffle": false
+  },
+  "output_dir": "output"
+}

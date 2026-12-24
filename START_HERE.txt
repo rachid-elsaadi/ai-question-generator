@@ -1,0 +1,48 @@
+AI QUESTION GENERATOR - ALL THREE SPRINTS
+Course: ARTIFICIAL INTELLIGENCE APPLICATIONS
+Updated: 18 December 2026
+
+START WITH THE SAVED RESULTS
+1. Printable papers from the saved course bank are in
+   output/artificial_intelligence_applications/papers/
+     course.student.pdf / .docx   questions only, for students
+     course.teacher.pdf / .docx   answers, explanations, quality notes, answer key
+     course.quiz.json / .csv      for the quiz engine
+   They contain the 27 questions that passed the automatic checks. Read the teacher
+   copy before using them: the checks catch about 7 in 10 problems, not all.
+2. docs/SPRINT_2_EVALUATION.md compares the automatic checks with the human spot-check.
+3. docs/SPRINT_PLAN.md lists what each sprint delivered.
+
+SETUP ON YOUR COMPUTER
+Open PowerShell in the ai-question-generator folder (the one with main.py), then:
+
+  py -3 -m venv .venv
+  .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+  .\.venv\Scripts\python.exe -m pytest -q
+
+RUN THE WEB APP
+  .\.venv\Scripts\python.exe ui_server.py
+Then open http://127.0.0.1:8765 in your browser. Upload 1 to 3 notes files, choose question types
+(MCQ only, non-MCQ, mixed...), difficulty and number of questions, then download the
+student or teacher paper as PDF or Word. "Take the quiz" lets you try the questions.
+Choose "Offline basic rules" to try it without Ollama.
+
+AI MODEL
+Install and start Ollama, then:  ollama pull qwen2.5:1.5b
+A bigger model (for example qwen2.5:7b) writes better questions if your computer can run it.
+
+COMMAND LINE
+  python main.py generate notes.pdf --types mcq --difficulty balanced --count 20
+  python main.py generate week1.pdf week2.pdf week3.pdf --count 30   (up to 3 files, one paper)
+  python main.py export output\notes\notes.questions.json --include accepted
+See README.md for every option.
+
+REGENERATE THE COURSE
+Back up output/artificial_intelligence_applications first: a new run replaces the saved
+questions and the manual spot-check notes. Then run .\run-course.ps1
+Generation is not deterministic; your questions and counts will differ.
+
+SCOPE
+Questions are drafts written by a small local model from the notes; the model is not
+trained or fine-tuned. The quiz-engine file uses our own documented format
+(docs/QUIZ_ENGINE_FORMAT.md) because the AII108 import format was not confirmed.

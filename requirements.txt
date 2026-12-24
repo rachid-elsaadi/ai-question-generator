@@ -1,0 +1,8 @@
+# The question generator itself uses only the Python standard library.
+pytest>=8.0          # tests
+pypdf>=4.0           # PDF lecture notes
+fonttools>=4.0       # PDF fonts used by the supplied course readings
+python-docx>=1.1     # Word lecture notes and Word papers
+reportlab>=4.0       # PDF papers (student and teacher copies)
+arabic-reshaper>=3.0 # optional: Arabic text in PDF papers
+python-bidi>=0.4     # optional: Arabic text in PDF papers
